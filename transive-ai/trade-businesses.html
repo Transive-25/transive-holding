@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Remove private booking access from the URL before analytics or third-party scripts run.
+      if (window.location.pathname === '/transive-ai/manage-booking' && window.location.hash) {
+        const access = new URLSearchParams(window.location.hash.slice(1));
+        window.__transiveBookingAccess = {id: access.get('id'), token: access.get('token')};
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    </script>
+    <script>
+      (() => {
+        const path = window.location.pathname;
+        const platformPath =
+          [
+            "/login",
+            "/carrier-login",
+            "/admin-login",
+            "/verify",
+            "/mobile",
+            "/confirm-verify",
+            "/name",
+            "/carrier-profile-setup",
+            "/carrier-dashboard",
+            "/help",
+            "/support-message",
+            "/inbox",
+          ].includes(path) ||
+          [
+            "/activity",
+            "/dashboard",
+            "/admin-dashboard",
+            "/inbox/",
+            "/logistics-os/",
+          ].some((prefix) => path.startsWith(prefix));
+        if (!platformPath) return;
+        let preference = "system";
+        try {
+          const saved = localStorage.getItem("transive-platform-appearance");
+          if (["system", "light", "dark"].includes(saved)) preference = saved;
+        } catch {}
+        const dark =
+          preference === "dark" ||
+          (preference === "system" &&
+            window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.add(dark ? "dark" : "light");
+        document.documentElement.dataset.transiveSurface = "platform";
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      })();
+    </script>
+    <style>
+      html[data-transive-surface="platform"],
+      html[data-transive-surface="platform"] body,
+      html[data-transive-surface="platform"] #root {
+        min-height: 100%;
+        background: #f5f6f8;
+      }
+      html.dark[data-transive-surface="platform"],
+      html.dark[data-transive-surface="platform"] body,
+      html.dark[data-transive-surface="platform"] #root {
+        background: #181818;
+      }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-96Q7GPC50F"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-96Q7GPC50F", { send_page_view: false });
+    </script>
+    <link rel="icon" type="image/png" sizes="16x16" href="/transive-icon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/transive-icon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/transive-icon-48.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/transive-icon-192.png"
+    />
+    <link rel="apple-touch-icon" href="/transive-icon-apple-180.png" />
+    <script data-transive-icon>(function(){var N={"16":"/transive-icon-16.png","32":"/transive-icon-32.png","48":"/transive-icon-48.png","192":"/transive-icon-192.png","apple":"/transive-icon-apple-180.png"},T={"16":"/favicon-16x16.png","32":"/favicon-32x32.png","48":"/favicon-48x48.png","192":"/favicon-192x192.png","apple":"/apple-touch-icon.png"},P=["/transport","/solution","/plants","/household","/vehicle","/general-freight","/equipment","/fresh-produce","/packages","/activity","/logistics-os","/login","/dashboard","/inbox","/account/use","/business/use","/admin-login","/admin-dashboard"];function t(p){p=(p||'/').toLowerCase();while(p.length>1&&p.charAt(p.length-1)==='/')p=p.slice(0,-1);if(p==='/carrier'||p.indexOf('/carrier-')===0||p.indexOf('/carrier/')===0)return true;for(var i=0;i<P.length;i++)if(p===P[i]||p.indexOf(P[i]+'/')===0)return true;return false}function a(){var s=t(location.pathname)?T:N,l=document.querySelectorAll('link[rel="icon"][sizes]');for(var i=0;i<l.length;i++){var z=(l[i].getAttribute('sizes')||'').split('x')[0];if(s[z]&&l[i].getAttribute('href')!==s[z])l[i].setAttribute('href',s[z])}var k=document.querySelector('link[rel="apple-touch-icon"]');if(k&&k.getAttribute('href')!==s.apple)k.setAttribute('href',s.apple)}a();['pushState','replaceState'].forEach(function(m){var o=history[m];history[m]=function(){var r=o.apply(this,arguments);a();return r}});addEventListener('popstate',a)})();</script>
+    <meta
+      name="google-site-verification"
+      content="V0XHffgvWfj0kwWAp0xxfG3pessuR8dsPQ1Ze6Q5ZEs"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <meta name="theme-color" content="#FFB400" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    
+    
+    <meta name="application-name" content="Transive" />
+    <meta name="apple-mobile-web-app-title" content="Transive" />
+
+    <!-- Open Graph / Facebook -->
+    
+    
+    
+    
+    
+    
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data for Google Site Name -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://transive.com.au/#website",
+        "name": "Transive",
+        "alternateName": ["Transive Australia", "transive.com.au"],
+        "url": "https://transive.com.au/",
+        "publisher": {
+          "@id": "https://transive.com.au/#organization"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://transive.com.au/#organization",
+        "name": "Transive",
+        "url": "https://transive.com.au/",
+        "logo": "https://transive.com.au/favicon-192x192.png",
+        "description": "Transive is Australia's AI-powered logistics marketplace. Connect with reliable local transport providers to move anything seamlessly, manage your fleet, and turn empty trips into income.",
+        "sameAs": [
+          "https://www.linkedin.com/company/transive-tech/",
+          "https://www.facebook.com/profile.php?id=61581966656049"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "email": "support@transive.com.au",
+          "availableLanguage": "English"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "AU"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Transive website navigation",
+        "itemListElement": [
+          {
+            "@type": "SiteNavigationElement",
+            "position": 1,
+            "name": "Solutions",
+            "url": "https://transive.com.au/solution"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 2,
+            "name": "Transport",
+            "url": "https://transive.com.au/transport"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 3,
+            "name": "Carrier",
+            "url": "https://transive.com.au/carrier"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 4,
+            "name": "About",
+            "url": "https://transive.com.au/about"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 5,
+            "name": "Help",
+            "url": "https://transive.com.au/help"
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/mermaid-GHXKKRXX-CffXljxT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/mermaid-GHXKKRXX-enKUeoXH.css">
+  <title>AI Automation for Trade Businesses | Transive AI</title>
+<link rel="canonical" href="https://transive.com.au/transive-ai/trade-businesses" />
+<meta name="title" content="AI Automation for Trade Businesses | Transive AI" />
+<meta name="description" content="Explore phone enquiries, quoting, materials, supplier coordination and customer follow-up workflows tailored to trade businesses. Book an introductory call." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Transive AI" />
+<meta property="og:url" content="https://transive.com.au/transive-ai/trade-businesses" />
+<meta property="og:title" content="AI Automation for Trade Businesses | Transive AI" />
+<meta property="og:description" content="Explore phone enquiries, quoting, materials, supplier coordination and customer follow-up workflows tailored to trade businesses. Book an introductory call." />
+<meta property="og:image" content="https://transive.com.au/transive-ai-social-v2.png" />
+<meta property="og:image:secure_url" content="https://transive.com.au/transive-ai-social-v2.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Transive AI. Find where your business could save more." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content="https://transive.com.au/transive-ai/trade-businesses" />
+<meta name="twitter:title" content="AI Automation for Trade Businesses | Transive AI" />
+<meta name="twitter:description" content="Explore phone enquiries, quoting, materials, supplier coordination and customer follow-up workflows tailored to trade businesses. Book an introductory call." />
+<meta name="twitter:image" content="https://transive.com.au/transive-ai-social-v2.png" />
+<meta name="twitter:image:alt" content="Transive AI. Find where your business could save more." />
+<script src="/waitlist-popup.js" defer></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

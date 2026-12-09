@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Remove private booking access from the URL before analytics or third-party scripts run.
+      if (window.location.pathname === '/transive-ai/manage-booking' && window.location.hash) {
+        const access = new URLSearchParams(window.location.hash.slice(1));
+        window.__transiveBookingAccess = {id: access.get('id'), token: access.get('token')};
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    </script>
+    <script>
+// Run synchronously before analytics in the host HTML, not in a late React effect.
+(() => {
+  if (!/^\/cowork(?:\/marketing)?\/blueprint\/success\/?$/.test(location.pathname)) return;
+  const token = new URLSearchParams(location.hash.slice(1)).get('recovery');
+  if (!token) return;
+  // Strip even when storage is unavailable; do not leak the one-time link to pageview tracking.
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!/^[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(token)) return;
+  try { sessionStorage.setItem('blueprint-recovery-pending', token); } catch { /* The recovery form can issue another link when storage is enabled. */ }
+})();
+    </script>
+    <script>
+      // Match Cowork heroes and dark blueprint entries before the app bundle arrives. The empty-root
+      // selector stops applying as soon as React renders, including later navigation.
+      if (/^\/cowork(?:(?:\/marketing)?\/blueprint(?:\/success)?|\/marketing)?\/?$/.test(window.location.pathname)) {
+        document.documentElement.dataset.coworkEntry = "true";
+      }
+    </script>
+    <style>
+      html[data-cowork-entry] body { margin: 0; }
+      html[data-cowork-entry] #root:empty {
+        min-height: 100vh;
+        min-height: 100svh;
+        background: #111;
+      }
+    </style>
+    <script>
+      (() => {
+        const path = window.location.pathname;
+        const platformPath =
+          [
+            "/login",
+            "/carrier-login",
+            "/admin-login",
+            "/verify",
+            "/mobile",
+            "/confirm-verify",
+            "/name",
+            "/carrier-profile-setup",
+            "/carrier-dashboard",
+            "/help",
+            "/support-message",
+            "/inbox",
+          ].includes(path) ||
+          [
+            "/activity",
+            "/dashboard",
+            "/admin-dashboard",
+            "/inbox/",
+            "/logistics-os/",
+          ].some((prefix) => path.startsWith(prefix));
+        if (!platformPath) return;
+        let preference = "system";
+        try {
+          const saved = localStorage.getItem("transive-platform-appearance");
+          if (["system", "light", "dark"].includes(saved)) preference = saved;
+        } catch {}
+        const dark =
+          preference === "dark" ||
+          (preference === "system" &&
+            window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.add(dark ? "dark" : "light");
+        document.documentElement.dataset.transiveSurface = "platform";
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      })();
+    </script>
+    <style>
+      html[data-transive-surface="platform"],
+      html[data-transive-surface="platform"] body,
+      html[data-transive-surface="platform"] #root {
+        min-height: 100%;
+        background: #f5f6f8;
+      }
+      html.dark[data-transive-surface="platform"],
+      html.dark[data-transive-surface="platform"] body,
+      html.dark[data-transive-surface="platform"] #root {
+        background: #181818;
+      }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-96Q7GPC50F"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-96Q7GPC50F", { send_page_view: false });
+    </script>
+    <link rel="icon" type="image/png" sizes="16x16" href="/transive-icon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/transive-icon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/transive-icon-48.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/transive-icon-192.png"
+    />
+    <link rel="apple-touch-icon" href="/transive-icon-apple-180.png" />
+    <meta
+      name="google-site-verification"
+      content="V0XHffgvWfj0kwWAp0xxfG3pessuR8dsPQ1Ze6Q5ZEs"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <meta name="theme-color" content="#FFB400" />
+
+    <!-- Primary Meta Tags -->
+    
+    
+    
+    
+    
+    <meta name="application-name" content="Transive" />
+    <meta name="apple-mobile-web-app-title" content="Transive" />
+
+    <!-- Open Graph / Facebook -->
+    
+    
+    
+    
+    
+    
+
+    <!-- Twitter -->
+    
+    
+    
+    
+    
+
+    <!-- Structured Data for Google Site Name -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://transive.com.au/#website",
+        "name": "Transive",
+        "alternateName": ["Transive Australia", "transive.com.au"],
+        "url": "https://transive.com.au/",
+        "publisher": {
+          "@id": "https://transive.com.au/#organization"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://transive.com.au/#organization",
+        "name": "Transive",
+        "url": "https://transive.com.au/",
+        "logo": "https://transive.com.au/favicon-192x192.png",
+        "description": "Transive provides business automation, search visibility, logistics operations and transport booking.",
+        "sameAs": [
+          "https://www.linkedin.com/company/transive-tech/",
+          "https://www.facebook.com/profile.php?id=61581966656049"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "email": "support@transive.com.au",
+          "availableLanguage": "English"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "AU"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Transive website navigation",
+        "itemListElement": [
+          {
+            "@type": "SiteNavigationElement",
+            "position": 1,
+            "name": "Solutions",
+            "url": "https://transive.com.au/solution"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 2,
+            "name": "Transport",
+            "url": "https://transive.com.au/transport"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 3,
+            "name": "Carrier",
+            "url": "https://transive.com.au/carrier"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 4,
+            "name": "About",
+            "url": "https://transive.com.au/about"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 5,
+            "name": "Help",
+            "url": "https://transive.com.au/help"
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/mermaid-GHXKKRXX-B84HO2DS.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/mermaid-GHXKKRXX-YiAkczys.css">
+  <title>Privacy Policy | Transive</title>
+<link rel="canonical" href="https://transive.com.au/privacy-policy" />
+<meta name="title" content="Privacy Policy | Transive" />
+<meta name="description" content="Learn how Transive collects, uses, and protects your information. We are committed to ensuring your privacy while using our logistics marketplace." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Transive" />
+<meta property="og:url" content="https://transive.com.au/privacy-policy" />
+<meta property="og:title" content="Privacy Policy | Transive" />
+<meta property="og:description" content="Learn how Transive collects, uses, and protects your information. We are committed to ensuring your privacy while using our logistics marketplace." />
+<meta property="og:image" content="https://transive.com.au/finalogo.png" />
+<meta property="og:image:secure_url" content="https://transive.com.au/finalogo.png" />
+<meta property="og:image:type" content="image/png" />
+
+
+<meta property="og:image:alt" content="Transive" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content="https://transive.com.au/privacy-policy" />
+<meta name="twitter:title" content="Privacy Policy | Transive" />
+<meta name="twitter:description" content="Learn how Transive collects, uses, and protects your information. We are committed to ensuring your privacy while using our logistics marketplace." />
+<meta name="twitter:image" content="https://transive.com.au/finalogo.png" />
+<meta name="twitter:image:alt" content="Transive" />
+<script src="/waitlist-popup.js" defer></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

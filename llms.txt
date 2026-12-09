@@ -1,0 +1,37 @@
+# Transive
+
+> Transive is an Australian company (Transive Pty Ltd) that builds AI tools for small businesses: Content Studio (a Claude plugin that makes reels, Shorts and YouTube videos), Transive Mentions (checks whether AI assistants mention your business), Transive Cowork (workflow automation) and a transport and logistics platform.
+
+## Content Studio
+
+- [Content Studio](https://transive.com.au/cowork/studio): a plugin for the Claude desktop app (Mac or Windows, paid Claude plan) that turns one idea into a finished, on-brand reel or Short: reel ideas, hook, script, animated scenes, captions and the MP4 video file.
+- Content Studio: US$29 a month. Content Studio Pro: US$79 a month, adds long faceless YouTube videos with voice-over, chapters, captions and a thumbnail. Cancel any time.
+- No limit on how many videos you make; each one uses your normal Claude usage. You do not need to be on camera.
+
+## Transive Mentions
+
+- [Transive Mentions](https://transive.com.au/mentions): checks how AI assistants (such as ChatGPT, Claude, Perplexity and Grok, depending on plan) answer real customer questions about your business, and whether they mention and cite you. Checks run weekly and come with a report.
+- Plans: Starter US$19, Pro US$39 and Team US$99 a month. A free check is available on the website.
+- [Guides on AI visibility](https://transive.com.au/guides/transive-mentions/how-to-check-whether-ai-mentions-your-business-for-local-services)
+
+## Transive Cowork
+
+- [Transive Cowork](https://transive.com.au/cowork): workflow automation built around your business, connecting people, processes and systems, with AI reasoning where it helps and human oversight where it matters.
+- [Sales and marketing automation](https://transive.com.au/cowork/marketing)
+- [AI co-workers](https://transive.com.au/cowork/ai-co-workers)
+
+## Transport and logistics
+
+- [Transport booking](https://transive.com.au/transport): instant online quotes for household, vehicle, equipment, general freight, fresh produce, packages and plants in Australia.
+- [Logistics OS](https://transive.com.au/logistics-os): logistics operations software for businesses.
+- [Carriers](https://transive.com.au/carrier): work for transport businesses and owner-drivers.
+
+## Guides
+
+- [All guides](https://transive.com.au/guides): practical guides on transport, logistics, workflow automation and AI visibility.
+
+## Company
+
+- [About Transive](https://transive.com.au/about)
+- [Contact](https://transive.com.au/contact)
+- [Sitemap](https://transive.com.au/sitemap.xml)

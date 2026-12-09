@@ -1,0 +1,4 @@
+Lobe Icons static SVG 1.98.0
+https://github.com/lobehub/lobe-icons
+https://registry.npmjs.org/@lobehub/icons-static-svg/-/icons-static-svg-1.98.0.tgz
+Brand marks remain property of their respective owners.

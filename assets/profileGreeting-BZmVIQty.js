@@ -1,0 +1,1 @@
+function i(r,{hasError:n=!1}={}){const e=r?.profile;if(n||r?.profileComplete!==!0||!e||typeof e!="object"||Array.isArray(e))return null;const t=o=>typeof o=="string"?o.trim():"",l=t(e.fullName)||t(e.firstName);return l?`Hello, ${l}`:"Hello"}export{i as d};
